@@ -1,0 +1,2723 @@
+/*
+|--------------------------------------------------------------------------
+| STYLE.CSS - PORTAL PEMERINTAH KOTA PADANGSIDIMPUAN
+|--------------------------------------------------------------------------
+| Daftar bagian:
+| 01. Google Fonts, variabel warna, reset, dan global
+| 02. Navbar, brand/logo, dan menu
+| 03. Hero dan foto pimpinan
+| 04. Layanan unggulan dan pencarian
+| 05. Portal OPD
+| 06. Berita
+| 07. Galeri
+| 08. Informasi Publik / PPID
+| 09. IKPD
+| 10. Footer, logo, dan media sosial
+| 11. Penyesuaian akhir dan responsive
+|
+| Catatan:
+| Urutan rule asli dipertahankan agar prioritas CSS (cascade), seluruh
+| override, dan tampilan akhir yang sudah diperbaiki tidak berubah.
+| Bagian penyesuaian akhir tetap berada setelah rule dasarnya.
+|--------------------------------------------------------------------------
+*/
+
+/* ==========================================================
+    GOOGLE FONT
+========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+/* ==========================================================
+    ROOT VARIABLES
+========================================================== */
+
+:root {
+    --primary: #1846b8;
+    --primary-dark: #123892;
+    --secondary: #ffc107;
+
+    --white: #ffffff;
+    --background: #f8fafc;
+
+    --text: #1e293b;
+    --text-light: #64748b;
+
+    --border: #e2e8f0;
+
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.12);
+
+    --radius: 18px;
+
+    --transition: 0.3s ease;
+
+    --container: 1280px;
+}
+
+/* ==========================================================
+    RESET
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+
+    border: none;
+}
+
+/* ==========================================================
+    GLOBAL
+========================================================== */
+
+section {
+    width: 100%;
+
+    padding: 80px 0;
+}
+
+.container {
+    width: 100%;
+
+    max-width: var(--container);
+
+    margin: auto;
+
+    padding: 0 24px;
+}
+
+.section-title {
+    text-align: center;
+
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.section-title h2 {
+    font-size: 38px;
+
+    font-weight: 700;
+
+    color: var(--text);
+
+    margin-bottom: 16px;
+}
+
+.section-title p {
+    max-width: 700px;
+
+    margin: auto;
+
+    color: var(--text-light);
+
+    line-height: 1.8;
+}
+
+/* ==========================================================
+    NAVBAR
+========================================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+}
+
+.navbar-container {
+    height: 82px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+/* ==========================================================
+    BRAND
+========================================================== */
+
+.logo {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 52px;
+
+    height: auto;
+}
+
+.logo div {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.logo h3 {
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color: var(--primary);
+
+    line-height: 1.2;
+}
+
+.logo span {
+    font-size: 13px;
+
+    color: var(--text-light);
+
+    font-weight: 500;
+}
+
+/* ==========================================================
+    MENU
+========================================================== */
+
+.nav-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 34px;
+}
+
+.nav-menu li {
+    display: flex;
+}
+
+.nav-menu a {
+    position: relative;
+
+    color: var(--text);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--primary);
+}
+
+.nav-menu a.active {
+    color: var(--primary);
+}
+
+.nav-menu a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -10px;
+
+    width: 100%;
+
+    height: 3px;
+
+    background: var(--secondary);
+
+    border-radius: 20px;
+}
+
+/* ==========================================================
+    NAVBAR BUTTON
+========================================================== */
+
+.btn-navbar {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 13px 24px;
+
+    border-radius: 12px;
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.btn-navbar:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+    RESPONSIVE NAVBAR
+========================================================== */
+
+@media (max-width: 992px) {
+    .navbar-container {
+        height: 72px;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .logo h3 {
+        font-size: 18px;
+    }
+
+    .logo img {
+        width: 44px;
+    }
+
+    .btn-navbar {
+        padding: 10px 18px;
+
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================
+    HERO
+========================================================== */
+
+.hero {
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 560px;
+
+    display: flex;
+
+    align-items: center;
+
+    background: linear-gradient(135deg, #1846b8 0%, #2c63dd 55%, #4b86f3 100%);
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 520px;
+
+    height: 520px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    top: -180px;
+
+    right: -120px;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+
+    height: 320px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    left: -100px;
+
+    bottom: -100px;
+}
+
+.hero .container {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 70px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+/* ==========================================================
+    HERO CONTENT
+========================================================== */
+
+.hero-content {
+    flex: 1;
+
+    max-width: 620px;
+}
+
+.hero-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 10px 18px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    backdrop-filter: blur(10px);
+
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 48px;
+
+    line-height: 1.2;
+
+    color: #ffffff;
+
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    margin-bottom: 32px;
+}
+
+/* ==========================================================
+    HERO BUTTON
+========================================================== */
+
+.hero-button {
+    display: flex;
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+}
+
+.hero-button a {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 13px 24px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.hero-button a:first-child {
+    background: var(--secondary);
+
+    color: #163a7d;
+}
+
+.hero-button a:first-child:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.hero-button a:last-child {
+    border: 2px solid rgba(255, 255, 255, 0.7);
+
+    color: #ffffff;
+}
+
+.hero-button a:last-child:hover {
+    background: #ffffff;
+
+    color: var(--primary);
+}
+
+/* ==========================================================
+    HERO IMAGE
+========================================================== */
+
+.hero-image {
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-end;
+
+    gap: 28px;
+}
+
+.leader-card {
+    text-align: center;
+}
+
+.leader-card img {
+    width: 220px;
+
+    height: auto;
+
+    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.25));
+
+    transition: var(--transition);
+}
+
+.leader-card img:hover {
+    transform: translateY(-8px);
+}
+
+.leader-info {
+    margin-top: 16px;
+}
+
+.leader-info h3 {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    margin-bottom: 6px;
+}
+
+.leader-info span {
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 14px;
+}
+
+/* ==========================================================
+    RESPONSIVE HERO
+========================================================== */
+
+@media (max-width: 992px) {
+    .hero {
+        min-height: unset;
+
+        padding: 70px 0;
+    }
+
+    .hero .container {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+
+    .leader-card img {
+        width: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        gap: 18px;
+    }
+
+    .leader-card img {
+        width: 140px;
+    }
+}
+
+/* ==========================================================
+    FEATURED SERVICE
+========================================================== */
+
+.featured-service {
+    padding: 35px 0 20px;
+
+    background: var(--background);
+}
+
+.featured-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 24px;
+}
+
+/* ==========================================================
+    FEATURED CARD
+========================================================== */
+
+.featured-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px 24px;
+
+    border-radius: 16px;
+
+    color: #ffffff;
+
+    transition: var(--transition);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.featured-card:hover {
+    transform: translateY(-4px);
+}
+
+.featured-card:first-child {
+    background: #1846b8;
+}
+
+.featured-card.emergency {
+    background: #d62828;
+}
+
+.featured-icon {
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+.featured-icon i {
+    font-size: 24px;
+
+    color: #ffffff;
+}
+
+.featured-content {
+    flex: 1;
+}
+
+.featured-content h3 {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.featured-content p {
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    margin-bottom: 10px;
+}
+
+.featured-content a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.featured-content a:hover {
+    gap: 10px;
+}
+
+/* ==========================================================
+    RESPONSIVE FEATURED SERVICE
+========================================================== */
+
+@media (max-width: 768px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+    SEARCH
+========================================================== */
+
+.search-section {
+    padding: 50px 0;
+
+    background: var(--background);
+}
+
+.search-box {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================
+    SEARCH HEADER
+========================================================== */
+
+.search-header {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.search-header span {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.search-header h2 {
+    font-size: 34px;
+
+    color: var(--text);
+
+    margin-bottom: 12px;
+}
+
+.search-header p {
+    max-width: 620px;
+
+    margin: auto;
+
+    color: var(--text-light);
+
+    line-height: 1.7;
+
+    font-size: 15px;
+}
+
+/* ==========================================================
+    SEARCH FORM
+========================================================== */
+
+.search-form {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr auto;
+
+    gap: 16px;
+
+    margin-top: 35px;
+}
+
+/* ==========================================================
+    SEARCH INPUT
+========================================================== */
+
+.search-input {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    height: 56px;
+
+    padding: 0 18px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.search-input:focus-within {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(24, 70, 184, 0.08);
+}
+
+.search-input i {
+    color: var(--primary);
+
+    font-size: 18px;
+}
+
+.search-input input {
+    width: 100%;
+
+    border: none;
+
+    background: none;
+
+    font-size: 15px;
+}
+
+/* ==========================================================
+    SEARCH SELECT
+========================================================== */
+
+.search-form select {
+    height: 56px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 0 16px;
+
+    font-size: 15px;
+
+    background: #ffffff;
+
+    transition: var(--transition);
+}
+
+.search-form select:focus {
+    border-color: var(--primary);
+}
+
+/* ==========================================================
+    SEARCH BUTTON
+========================================================== */
+
+.search-form button {
+    height: 56px;
+
+    padding: 0 28px;
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.search-form button:hover {
+    background: var(--primary-dark);
+}
+
+/* ==========================================================
+    RESPONSIVE SEARCH
+========================================================== */
+
+@media (max-width: 992px) {
+    .search-box {
+        padding: 30px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .search-header h2 {
+        font-size: 28px;
+    }
+
+    .search-box {
+        padding: 24px;
+    }
+}
+
+/* ==========================================================
+    PORTAL OPD
+========================================================== */
+
+.opd-section {
+    padding: 80px 0;
+
+    background: #f8fafc;
+}
+
+.opd-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+/* ==========================================================
+    OPD CARD
+========================================================== */
+
+.opd-card {
+    display: flex;
+
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    transition: var(--transition);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.opd-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================
+    OPD ICON
+========================================================== */
+
+.opd-icon {
+    width: 56px;
+
+    height: 56px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #eef4ff;
+
+    margin-bottom: 18px;
+}
+
+.opd-icon i {
+    font-size: 24px;
+
+    color: var(--primary);
+}
+
+/* ==========================================================
+    OPD TITLE
+========================================================== */
+
+.opd-card h3 {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: var(--text);
+
+    line-height: 1.4;
+
+    margin-bottom: 10px;
+
+    min-height: 56px;
+}
+
+/* ==========================================================
+    OPD DESCRIPTION
+========================================================== */
+
+.opd-card p {
+    color: var(--text-light);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+
+    flex: 1;
+}
+
+/* ==========================================================
+    OPD LINK
+========================================================== */
+
+.opd-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+    transition: var(--transition);
+}
+
+.opd-link:hover {
+    gap: 12px;
+}
+
+/* ==========================================================
+    OPD MORE
+========================================================== */
+
+.opd-more {
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+.opd-more .opd-icon {
+    margin-bottom: 20px;
+}
+
+/* ==========================================================
+    RESPONSIVE OPD
+========================================================== */
+
+@media (max-width: 992px) {
+    .opd-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .opd-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+    NEWS
+========================================================== */
+
+.news-section {
+    padding: 80px 0;
+
+    background: #ffffff;
+}
+
+.news-grid {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+/* ==========================================================
+    NEWS FEATURE
+========================================================== */
+
+.news-feature {
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+.news-feature:hover {
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================
+    NEWS IMAGE
+========================================================== */
+
+.news-feature img {
+    width: 100%;
+
+    aspect-ratio: 16/9;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+/* ==========================================================
+    NEWS CONTENT
+========================================================== */
+
+.news-content {
+    padding: 28px;
+}
+
+.news-date {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 16px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.news-content h3 {
+    font-size: 26px;
+
+    line-height: 1.4;
+
+    color: var(--text);
+
+    margin-bottom: 16px;
+}
+
+.news-content p {
+    color: var(--text-light);
+
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.news-content a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--primary);
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.news-content a:hover {
+    gap: 12px;
+}
+
+/* ==========================================================
+    NEWS LIST
+========================================================== */
+
+.news-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+/* ==========================================================
+    NEWS ITEM
+========================================================== */
+
+.news-item {
+    display: flex;
+
+    gap: 16px;
+
+    padding: 14px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+.news-item:hover {
+    transform: translateX(4px);
+
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================
+    NEWS THUMBNAIL
+========================================================== */
+
+.news-item img {
+    width: 120px;
+
+    height: 85px;
+
+    border-radius: 10px;
+
+    object-fit: cover;
+
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+    NEWS ITEM CONTENT
+========================================================== */
+
+.news-item div {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.news-item span {
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+}
+
+.news-item h4 {
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    color: var(--text);
+}
+
+/* ==========================================================
+    RESPONSIVE NEWS
+========================================================== */
+
+@media (max-width: 992px) {
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .news-item {
+        flex-direction: column;
+    }
+
+    .news-item img {
+        width: 100%;
+
+        height: 200px;
+    }
+}
+
+/* ==========================================================
+    FOOTER
+========================================================== */
+
+.footer {
+    background: #0f2e73;
+
+    color: #ffffff;
+
+    padding: 70px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 50px;
+
+    margin-bottom: 40px;
+}
+
+/* ==========================================================
+    FOOTER BRAND
+========================================================== */
+
+.footer-brand img {
+    width: 60px;
+
+    margin-bottom: 18px;
+}
+
+.footer-brand h3 {
+    font-size: 24px;
+
+    margin-bottom: 14px;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.85);
+
+    line-height: 1.8;
+}
+
+/* ==========================================================
+    FOOTER TITLE
+========================================================== */
+
+.footer-title {
+    font-size: 18px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+/* ==========================================================
+    FOOTER MENU
+========================================================== */
+
+.footer-links {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.82);
+
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+
+    padding-left: 6px;
+}
+
+/* ==========================================================
+    FOOTER CONTACT
+========================================================== */
+
+.footer-contact {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.7;
+}
+
+.footer-contact li a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.footer-contact li a:hover {
+    color: var(--secondary);
+}
+
+.footer-contact i {
+    color: var(--secondary);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+    COPYRIGHT
+========================================================== */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    padding-top: 20px;
+
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 14px;
+}
+
+/* ==========================================================
+    GLOBAL RESPONSIVE
+========================================================== */
+
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 992px) {
+    section {
+        padding: 70px 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .section-title p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    section {
+        padding: 60px 0;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .section-title {
+        margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+        font-size: 26px;
+    }
+}
+
+/* ==========================================================
+    UTILITIES
+========================================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mt-0 {
+    margin-top: 0;
+}
+
+.d-none {
+    display: none;
+}
+
+/* =========================================
+    PORTAL OPD
+========================================= */
+
+.opd-header {
+    background: #f7f9fc;
+    text-align: center;
+    padding: 80px 20px 55px;
+}
+
+.opd-header .section-label {
+    display: block;
+    color: #304bc7;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.opd-header h1 {
+    margin: 0;
+    color: #1f2a44;
+    font-size: 52px;
+    font-weight: 800;
+}
+
+.opd-header p {
+    max-width: 760px;
+    margin: 25px auto 0;
+    color: #667695;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.opd-list {
+    background: #f7f9fc;
+    padding: 25px 0 90px;
+}
+
+.opd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.opd-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 350px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #dce2ed;
+    border-radius: 22px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(31, 42, 68, 0.05);
+    transition: all 0.25s ease;
+}
+
+.opd-card:hover {
+    transform: translateY(-6px);
+    border-color: #304bc7;
+    box-shadow: 0 16px 35px rgba(48, 75, 199, 0.12);
+}
+
+.opd-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    border-radius: 18px;
+    background: #eef3ff;
+    color: #304bc7;
+    font-size: 32px;
+}
+
+.opd-card h3 {
+    margin: 0 0 18px;
+    color: #202b43;
+    font-size: 25px;
+    line-height: 1.35;
+}
+
+.opd-card p {
+    margin: 0;
+    color: #71809d;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.opd-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 28px;
+    color: #304bc7;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.opd-link i {
+    transition: transform 0.2s ease;
+}
+
+.opd-card:hover .opd-link i {
+    transform: translateX(5px);
+}
+
+/* =========================================
+    DETAIL OPD
+========================================= */
+
+.opd-detail {
+    min-height: calc(100vh - 180px);
+    padding: 50px 0 90px;
+    background: #f7f9fc;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: #304bc7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detail-card {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 60px;
+    background: #ffffff;
+    border: 1px solid #dce2ed;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(31, 42, 68, 0.07);
+}
+
+.detail-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: #eef3ff;
+    color: #304bc7;
+    font-size: 40px;
+}
+
+.detail-card .section-label {
+    display: block;
+    color: #304bc7;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.detail-card h1 {
+    margin: 0 0 20px;
+    color: #202b43;
+    font-size: 42px;
+}
+
+.detail-card p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #71809d;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.detail-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: #304bc7;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    border: 1px solid #d4dbea;
+    color: #304bc7;
+    background: #ffffff;
+}
+
+/* =========================================
+    RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .opd-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .opd-header {
+        padding: 55px 20px 40px;
+    }
+
+    .opd-header h1 {
+        font-size: 38px;
+    }
+
+    .opd-header p {
+        font-size: 17px;
+    }
+
+    .opd-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-card {
+        padding: 35px 25px;
+    }
+
+    .detail-card h1 {
+        font-size: 32px;
+    }
+}
+
+/* =========================================
+    PPID SECTION
+========================================= */
+
+.ppid-section {
+    padding: 65px 0;
+    background: var(--white);
+}
+
+.ppid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px auto 0;
+    max-width: 1000px;
+}
+
+.ppid-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    min-width: 0;
+    padding: 18px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+}
+
+.ppid-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.ppid-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eef3ff;
+    color: #304bc7;
+    font-size: 21px;
+}
+
+.ppid-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ppid-category {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.ppid-card h3 {
+    margin: 0 0 6px;
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.ppid-card p {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ppid-document-link,
+.ppid-document-unavailable {
+    font-size: 12px;
+}
+
+.ppid-arrow {
+    flex-shrink: 0;
+    color: #304bc7;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.ppid-card:hover .ppid-arrow {
+    transform: translateX(4px);
+}
+
+/* RESPONSIVE PPID */
+
+@media (max-width: 700px) {
+    .ppid-section {
+        padding: 45px 0;
+    }
+
+    .ppid-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .ppid-card {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+    FOOTER LOGO
+========================================= */
+
+.footer-about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+    FINAL FIX - PORTAL OPD
+========================================= */
+
+.opd-section {
+    padding: 60px 0;
+}
+
+.opd-section .opd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.opd-section .opd-card {
+    min-height: 260px;
+    height: auto;
+    padding: 24px;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.opd-section .opd-icon {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+}
+
+.opd-section .opd-icon i {
+    font-size: 24px;
+}
+
+.opd-section .opd-card h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    min-height: auto;
+}
+
+.opd-section .opd-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: initial;
+}
+
+.opd-section .opd-link {
+    font-size: 15px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .opd-section .opd-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+    .opd-section .opd-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .opd-section .opd-card {
+        min-height: auto;
+        padding: 22px;
+    }
+}
+
+/* =========================================
+    FOOTER LOGO FIX
+========================================= */
+
+.footer-about img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 18px;
+}
+
+/* BORDER FOTO WALI KOTA DAN WAKIL WALI KOTA */
+
+.leader-card img {
+    width: 220px;
+    height: 260px;
+    object-fit: contain;
+    display: block;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+    FINAL FIX - UKURAN KARTU OPD BERANDA
+========================================= */
+
+.opd-section .opd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.opd-section .opd-card {
+    min-height: 220px;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.opd-section .opd-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: center;
+
+    margin-bottom: 18px;
+    border-radius: 14px;
+}
+
+.opd-section .opd-icon i {
+    font-size: 27px;
+}
+
+.opd-section .opd-icon i {
+    font-size: 21px;
+}
+
+.opd-section .opd-card h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.opd-section .opd-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.opd-section .opd-link {
+    font-size: 14px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .opd-section .opd-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+    .opd-section .opd-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .opd-section .opd-card {
+        min-height: auto;
+        padding: 20px;
+    }
+}
+
+/* Footer Brand */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.footer-brand .footer-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.footer-brand h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+/* Footer Social Media */
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 17px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background: #ffffff;
+    color: #176b43;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+    GALERI FOTO
+========================================= */
+
+.gallery-section,
+.gallery-page {
+    padding: 70px 0;
+    background: #f7f9fc;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.gallery-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+/* GAMBAR */
+
+.gallery-image {
+    display: block;
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.gallery-card:hover .gallery-image img {
+    transform: scale(1.06);
+}
+
+/* OVERLAY GAMBAR */
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 30px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.gallery-image:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* KONTEN GALERI */
+
+.gallery-content {
+    padding: 16px;
+}
+
+.gallery-date {
+    display: block;
+    color: #758096;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.gallery-content h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #202b48;
+    margin: 0 0 8px;
+}
+
+.gallery-content p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #68738a;
+    margin: 0;
+}
+
+/* TOMBOL LIHAT SELENGKAPNYA */
+
+.gallery-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.gallery-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.gallery-more-btn:hover {
+    background: var(--primary-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* GALERI KOSONG */
+
+.gallery-empty {
+    text-align: center;
+    padding: 45px 20px;
+    color: #77819a;
+    background: #fff;
+    border-radius: 14px;
+}
+
+.gallery-empty i {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* PAGINATION */
+
+.gallery-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 992px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 576px) {
+    .gallery-section,
+    .gallery-page {
+        padding: 45px 0;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .gallery-image {
+        height: 230px;
+    }
+
+    .gallery-more {
+        margin-top: 25px;
+    }
+}
+
+/* =====================================================
+    GALLERY LIGHTBOX
+===================================================== */
+
+.gallery-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 65px 80px 35px;
+}
+
+.gallery-lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100% - 90px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.lightbox-caption {
+    color: #fff;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.lightbox-caption h3 {
+    color: #fff;
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.lightbox-caption span {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    margin: 0 7px;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+@media (max-width: 576px) {
+    .gallery-lightbox {
+        padding: 65px 15px 25px;
+    }
+
+    .lightbox-content img {
+        max-width: 100%;
+        max-height: calc(100% - 100px);
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+
+    .lightbox-caption h3 {
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+    HALAMAN IKPD
+========================================= */
+
+.ikpd-page {
+    padding: 70px 0 90px;
+    background: #f7f9fc;
+    min-height: 65vh;
+}
+
+.ikpd-header {
+    max-width: 800px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.ikpd-header span {
+    color: #16834a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ikpd-header h1 {
+    margin: 14px 0;
+    color: #202b48;
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.ikpd-header p {
+    color: #68738a;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.ikpd-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ikpd-card {
+    padding: 30px 25px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease;
+}
+
+.ikpd-card:hover {
+    transform: translateY(-5px);
+}
+
+.ikpd-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    background: #e8f5ed;
+    color: #16834a;
+    font-size: 25px;
+}
+
+.ikpd-card h2 {
+    margin-bottom: 14px;
+    color: #202b48;
+    font-size: 20px;
+}
+
+.ikpd-card p {
+    margin: 0;
+    color: #68738a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ikpd-status {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #fff4df;
+    color: #a66b12;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .ikpd-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .ikpd-page {
+        padding: 50px 0;
+    }
+
+    .ikpd-header h1 {
+        font-size: 27px;
+    }
+
+    .ikpd-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================
+    PENYESUAIAN BERITA & INFORMASI
+   ========================================================== */
+
+/* Jarak section berita */
+.news-section {
+    padding: 75px 0;
+}
+
+/* Tata letak berita utama dan pendukung */
+.news-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+    gap: 26px;
+    align-items: start;
+}
+
+/* Jika hanya terdapat satu berita */
+.news-grid:not(:has(.news-item)) {
+    grid-template-columns: minmax(0, 780px);
+    justify-content: center;
+}
+
+/* Kartu berita utama */
+.news-feature {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Gambar berita utama */
+.news-feature > img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* Konten berita utama */
+.news-content {
+    padding: 22px 24px;
+}
+
+.news-content h3 {
+    font-size: 23px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.news-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+/* Daftar berita pendukung */
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Kartu berita pendukung */
+.news-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+/* Thumbnail berita pendukung */
+.news-item img {
+    width: 115px;
+    height: 85px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* Konten berita pendukung */
+.news-item div {
+    min-width: 0;
+    padding: 0;
+}
+
+.news-item h4 {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-grid:not(:has(.news-item)) {
+        grid-template-columns: 1fr;
+    }
+
+    .news-feature > img {
+        height: auto;
+        max-height: 360px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .news-section {
+        padding: 55px 0;
+    }
+
+    .news-content {
+        padding: 18px;
+    }
+
+    .news-content h3 {
+        font-size: 20px;
+    }
+
+    .news-item img {
+        width: 95px;
+        height: 75px;
+    }
+
+    .news-item h4 {
+        font-size: 14px;
+    }
+}

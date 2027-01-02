@@ -91,7 +91,7 @@
                     Akses informasi dan dokumen keuangan daerah Pemerintah Kota Padangsidimpuan.
                 </p>
 
-                    <a href="{{ route('ikpd') }}">
+                    <a href="{{ route('ipkd') }}">
                         Lihat Selengkapnya →
                     </a>
 

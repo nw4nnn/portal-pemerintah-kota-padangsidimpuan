@@ -17,8 +17,8 @@ Route::get('/', [HomeController::class, 'index']);
 Route::get('/berita/{slug}', [HomeController::class, 'showBerita'])
     ->name('berita.detail');
 
-// Halaman IKPD
-Route::view('/ikpd', 'home.ikpd')->name('ikpd');
+// Halaman IPKD
+Route::view('/ipkd', 'home.ipkd')->name('ipkd');
 
 // Halaman Seluruh Galeri
 Route::get('/galeri', [HomeController::class, 'showGaleri'])

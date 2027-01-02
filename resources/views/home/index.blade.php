@@ -75,7 +75,7 @@
 
         <div class="featured-grid">
 
-<!-- IKPD -->
+<!-- IPKD -->
 
 <div class="featured-card">
 
@@ -85,11 +85,10 @@
 
         <div class="featured-content">
 
-            <h3>IKPD</h3>
+            <h3>IPKD</h3>
 
                 <p>
-                    Indeks Kinerja Pemerintah Daerah sebagai
-                    indikator evaluasi pembangunan dan pelayanan publik.
+                    Akses informasi dan dokumen keuangan daerah Pemerintah Kota Padangsidimpuan.
                 </p>
 
                     <a href="{{ route('ikpd') }}">

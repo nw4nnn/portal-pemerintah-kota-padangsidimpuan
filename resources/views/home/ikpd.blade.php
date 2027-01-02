@@ -9,11 +9,10 @@
 
         <div class="ikpd-header">
             <span>INFORMASI PEMERINTAH DAERAH</span>
-            <h1>Indeks Kinerja Pemerintah Daerah</h1>
+            <h1>Informasi dan Dokumen IPKD</h1>
             <p>
-                Informasi mengenai evaluasi kinerja Pemerintah Kota
-                Padangsidimpuan dalam penyelenggaraan pemerintahan,
-                pembangunan, dan pelayanan publik.
+                Halaman ini menyediakan akses informasi dan dokumen keuangan daerah Pemerintah
+                Kota Padangsidimpuan sebagai bagian dari keterbukaan informasi kepada masyarakat.
             </p>
         </div>
 
@@ -24,13 +23,11 @@
                     <i class="bi bi-bar-chart-line-fill"></i>
                 </div>
 
-                <h2>Tentang IKPD</h2>
+                <h2>Tentang IPKD</h2>
 
                 <p>
-                    Indeks Kinerja Pemerintah Daerah (IKPD) merupakan
-                    informasi terkait pengukuran dan evaluasi kinerja
-                    pemerintah daerah dalam menjalankan tugas dan
-                    tanggung jawabnya.
+                    Halaman IPKD menjadi salah satu sarana untuk mengakses informasi dan dokumen
+                    keuangan daerah Pemerintah Kota Padangsidimpuan.
                 </p>
             </div>
 
@@ -39,12 +36,11 @@
                     <i class="bi bi-clipboard-data-fill"></i>
                 </div>
 
-                <h2>Informasi Penilaian</h2>
+                <h2>Informasi Keuangan Daerah</h2>
 
                 <p>
-                    Informasi indikator, hasil penilaian, dan capaian
-                    kinerja akan ditampilkan berdasarkan data serta
-                    dokumen resmi Pemerintah Kota Padangsidimpuan.
+                    Informasi terkait penyelenggaraan dan pengelolaan keuangan daerah disajikan sebagai
+                    bagian dari informasi pemerintahan yang dapat diakses masyarakat.
                 </p>
             </div>
 
@@ -53,12 +49,11 @@
                     <i class="bi bi-file-earmark-pdf-fill"></i>
                 </div>
 
-                <h2>Dokumen IKPD</h2>
+                <h2>Dokumen IPKD</h2>
 
                 <p>
-                    Dokumen resmi terkait IKPD akan tersedia untuk
-                    masyarakat sebagai bentuk keterbukaan informasi
-                    penyelenggaraan pemerintahan daerah.
+                    Dokumen resmi terkait keuangan daerah dapat diakses melalui bagian ini sesuai dengan
+                    ketersediaan data dan berkas yang telah dipublikasikan.
                 </p>
 
                 <span class="ikpd-status">
